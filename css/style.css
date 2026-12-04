@@ -682,6 +682,8 @@ body.a-barre { padding-bottom: 68px; }
   }
   .hero__texte { grid-column: 2; width: auto; margin: 0; padding: 0 var(--s-7) var(--s-7) 0; }
   .mur { grid-column: 3 / 5; margin: 0; }
+  .trio { grid-column: 3; margin: 0 0 var(--s-7); gap: 14px; align-self: center; }
+  .trio__item:nth-child(2) { transform: translateY(-28px); }
   .mur__scene { aspect-ratio: 640 / 520; }
   .mur figcaption { margin-inline: 0; }
 
@@ -843,3 +845,26 @@ body.a-barre { padding-bottom: 68px; }
 }
 /* Avant/après : cadre moins haut sur bureau (placé après la règle de base pour l'emporter) */
 @media (min-width: 1024px) { .avap__cadre { aspect-ratio: 600 / 300; } }
+
+/* ---------- Hero : les trois métiers en photo ---------- */
+/* Trois photos qui se découvrent de bas en haut, l'une après l'autre, une seule fois. */
+.trio { list-style: none; padding: 0; margin: var(--s-5) 1.25rem 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trio__item a { display: block; text-decoration: none; color: var(--c-texte); }
+.trio .ph { overflow: hidden; background: var(--c-mortier, #E9E2D6); clip-path: inset(100% 0 0 0); animation: trio-ouvre .9s cubic-bezier(.65, 0, .35, 1) forwards; }
+.trio .ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); animation: trio-recule 1.6s cubic-bezier(.22, 1, .36, 1) forwards; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.trio__item:nth-child(2) .ph, .trio__item:nth-child(2) .ph img { animation-delay: .12s; }
+.trio__item:nth-child(3) .ph, .trio__item:nth-child(3) .ph img { animation-delay: .24s; }
+.trio__item span { display: block; margin-top: .55rem; font-weight: 700; font-size: .95rem; border-top: 2px solid var(--c-texte); padding-top: .45rem; opacity: 0; animation: trio-texte .5s ease forwards; animation-delay: .9s; }
+.trio__item:nth-child(2) span { animation-delay: 1.02s; }
+.trio__item:nth-child(3) span { animation-delay: 1.14s; }
+.trio__item a:hover .ph img { transform: scale(1.04); }
+.trio__item a:hover span { color: var(--c-primaire); }
+@keyframes trio-ouvre { to { clip-path: inset(0 0 0 0); } }
+@keyframes trio-recule { to { transform: scale(1); } }
+@keyframes trio-texte { to { opacity: 1; } }
+@media (max-width: 767px) { .trio__item span { font-size: .85rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .trio .ph { clip-path: none; animation: none; }
+  .trio .ph img { transform: none; animation: none; }
+  .trio__item span { opacity: 1; animation: none; }
+}
