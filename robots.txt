@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vitrine-co.github.io/entreprise-gatti/sitemap.xml
