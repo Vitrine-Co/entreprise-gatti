@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V1 Carnet de chantier – Gatti</title>
+<meta name="description" content="Entreprise Gatti, maçonnerie, terrassement et toiture à Verfeil (31). Entreprise familiale depuis 1987, devis gratuit sous 48 h.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : un artisan qui vous montre son carnet, chaleureux et concret
+   IDEA   : le carnet de chantier quadrillé de Julien, croquis + annotations
+   PICTURE: une maison qui se dessine au crayon, cotes et notes à la main
+   COLOUR : papier blanc quadrillé, graphite, brique, post-it jaune, stylo bleu
+   TYPE   : Archivo 800 pour les titres, Caveat pour l'écriture manuscrite */
+:root{--paper:#fff;--grid:#e4ecf3;--ink:#22252a;--soft:#5b6068;--brick:#c24a2c;--brick-d:#9c3a21;--postit:#ffd95a;--pen:#2f5ea8}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:17px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 26px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 100%,var(--paper);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.wrap{width:min(100% - 2.5rem,1200px);margin-inline:auto}
+.band{padding:clamp(4rem,9vw,7rem) 0}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.5rem;font-weight:700;border:2.5px solid var(--ink);border-radius:10px;background:var(--brick);color:#fff;box-shadow:4px 4px 0 var(--ink);transition:all .25s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.2,.8,.2,1)}.reveal.on{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:74px}
+.stamp{border:3px solid var(--brick);color:var(--brick);padding:.15rem .7rem;font-weight:800;font-size:1.35rem;letter-spacing:.06em;transform:rotate(-3deg);border-radius:6px;display:inline-block}
+.stamp small{display:block;font:700 .95rem Caveat;letter-spacing:0;color:var(--ink);margin-top:-.2rem}
+nav ul{display:flex;gap:1.8rem;list-style:none;align-items:center}
+nav a{font-weight:600}nav a:hover{color:var(--brick)}
+.burger{display:none;width:46px;height:46px;border:2.5px solid var(--ink);border-radius:10px;background:#fff;font-size:1.3rem}
+@media(max-width:860px){nav{position:fixed;inset:74px 0 auto;background:#fff;border-bottom:2px solid var(--ink);padding:1.5rem;display:none}nav.open{display:block}nav ul{flex-direction:column;align-items:flex-start;gap:1.1rem}.burger{display:block}}
+</style>
+<header>
+  <div class="wrap">
+    <a href="#" class="stamp" aria-label="Entreprise Gatti, accueil">GATTI<small>bâtisseurs depuis 1987</small></a>
+    <nav id="nav"><ul>
+      <li><a href="#metiers">Métiers</a></li><li><a href="#chantiers">Chantiers</a></li><li><a href="#famille">La famille</a></li><li><a href="#zone">Zone</a></li>
+      <li><a class="btn" href="#devis">Devis gratuit</a></li></ul></nav>
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:clamp(3rem,7vw,5.5rem) 0}
+.hero h1{font-size:clamp(2.5rem,6vw,4.6rem)}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--postit) 58% 92%,transparent 92%)}
+.hero p.lead{font-size:1.18rem;color:var(--soft);margin:1.4rem 0 2rem;max-width:540px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:1rem}
+.trust{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:2rem;font-weight:600;font-size:.95rem}
+.trust span::before{content:"✓ ";color:var(--brick);font-weight:800}
+.sketch{position:relative}
+.sketch svg{width:100%;height:auto}
+.sketch .l{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease forwards}
+.sketch .b{stroke:var(--brick)}.sketch .p{stroke:var(--pen);stroke-width:1.6}
+.sketch text{font:700 19px Caveat;fill:var(--pen);opacity:0;animation:fade .6s ease forwards}
+.postit{position:absolute;right:-.5rem;top:-1rem;width:170px;background:var(--postit);padding:1rem .9rem;transform:rotate(5deg);box-shadow:0 10px 20px -8px rgba(0,0,0,.35);font:700 1.3rem/1.1 Caveat;opacity:0;animation:fade .6s 3.4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.sketch{max-width:440px;margin-inline:auto;width:100%}.postit{width:140px;font-size:1.1rem;right:0}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hand" style="font-size:1.6rem;color:var(--brick)">Maçonnerie · Terrassement · Toiture — Verfeil (31)</p>
+      <h1>On construit votre maison comme on <span class="hl">construirait la nôtre</span>.</h1>
+      <p class="lead">Depuis 1987, la famille Gatti monte les murs, prépare les terrains et refait les toits de l'est toulousain. Une seule équipe, un seul numéro, et un devis clair sous 48 h.</p>
+      <div class="acts">
+        <a class="btn" href="#devis">Demander mon devis gratuit →</a>
+        <a class="btn alt" href="tel:+33561354218">☎ 05 61 35 42 18</a>
+      </div>
+      <div class="trust"><span>Garantie décennale</span><span>Zéro sous-traitance</span><span>3 générations</span></div>
+    </div>
+    <div class="sketch" aria-hidden="true">
+      <svg viewBox="0 0 420 380">
+        <path class="l p" pathLength="1" style="animation-delay:.1s" d="M20 300 H400"/>
+        <path class="l p" pathLength="1" style="animation-delay:.3s;stroke-dasharray:.02 .02;stroke-dashoffset:0;opacity:.7" d="M90 300 V335 H330 V300"/>
+        <path class="l" pathLength="1" style="animation-delay:.5s" d="M90 300 V170 H330 V300"/>
+        <path class="l b" pathLength="1" style="animation-delay:1s" d="M90 196 H330 M90 222 H330 M90 248 H330 M90 274 H330 M130 170 V196 M200 170 V196 M270 170 V196 M160 196 V222 M240 196 V222 M130 222 V248 M300 222 V248 M160 248 V274 M300 248 V274"/>
+        <path class="l" pathLength="1" style="animation-delay:1.6s" d="M70 172 L210 70 L350 172"/>
+        <path class="l b" pathLength="1" style="animation-delay:2s" d="M100 150 L210 90 L320 150 M125 135 L210 88 M295 135 L210 88"/>
+        <path class="l" pathLength="1" style="animation-delay:2.3s" d="M185 300 V240 Q210 220 235 240 V300"/>
+        <path class="l" pathLength="1" style="animation-delay:2.5s" d="M115 200 h40 v34 h-40z M265 200 h40 v34 h-40z"/>
+        <path class="l" pathLength="1" style="animation-delay:2.6s" d="M280 92 v-26 h22 v48"/>
+        <path class="l p" pathLength="1" style="animation-delay:2.8s" d="M350 175 V300 M344 175 h12 M344 300 h12"/>
+        <text x="362" y="245" style="animation-delay:3s">2,70 m</text>
+        <text x="236" y="58" style="animation-delay:3.1s">tuiles canal</text>
+        <text x="16" y="230" style="animation-delay:3.2s">brique</text>
+        <text x="16" y="250" style="animation-delay:3.2s">20 cm</text>
+        <text x="150" y="360" style="animation-delay:3.3s">fondations 80 cm</text>
+      </svg>
+      <p class="postit">Visite + devis gratuits sous 48 h !<br>— Julien</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:3rem}
+.sheet{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:2rem 1.7rem 1.8rem;position:relative;box-shadow:6px 6px 0 rgba(34,37,42,.12);transition:all .3s ease;background-image:linear-gradient(transparent 31px,#f0e3df 32px);background-size:100% 32px}
+.sheet:nth-child(2){transform:rotate(.8deg)}.sheet:nth-child(1){transform:rotate(-.8deg)}
+.sheet:hover{transform:rotate(0) translateY(-6px);box-shadow:10px 10px 0 rgba(194,74,44,.25)}
+.sheet::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;background:rgba(255,217,90,.75);transform:translateX(-50%) rotate(-2deg)}
+.sheet svg{width:64px;height:64px;stroke:var(--brick);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1rem}
+.sheet h3{font-size:1.6rem;margin-bottom:.6rem}
+.sheet ul{list-style:none;margin:1rem 0 1.3rem}
+.sheet li{padding-left:1.7rem;position:relative;line-height:2}
+.sheet li::before{content:"✔";position:absolute;left:0;color:var(--pen);font-family:Caveat;font-size:1.3rem}
+.sheet a{font-weight:700;color:var(--brick)}
+@media(max-width:900px){.sheets{grid-template-columns:1fr}.sheet{transform:none!important}}
+</style>
+<section class="band" id="metiers">
+  <div class="wrap">
+    <p class="hand reveal" style="font-size:1.7rem;color:var(--pen)">Ce qu'on sait faire, sans sous-traiter</p>
+    <h2 class="reveal">Du terrain jusqu'au faîtage.</h2>
+    <div class="sheets">
+      <article class="sheet reveal">
+        <svg viewBox="0 0 64 64"><path d="M8 52h48M12 52V30h40v22M12 38h40M12 45h40M24 30v8M36 38v7M44 30v8M28 45v7"/></svg>
+        <h3>Maçonnerie</h3><p>Pour gagner de la place, ouvrir sur le jardin ou clôturer sa propriété.</p>
+        <ul><li>Extensions & garages</li><li>Murs porteurs, baies</li><li>Clôtures & piliers</li><li>Façades en brique foraine</li></ul>
+        <a href="#devis">Parler de mon projet →</a>
+      </article>
+      <article class="sheet reveal">
+        <svg viewBox="0 0 64 64"><path d="M6 50h52M14 50l6-14h18l4 8h8l4 6M26 36V24l14-6 6 8-6 4"/><circle cx="22" cy="50" r="4"/><circle cx="44" cy="50" r="4"/></svg>
+        <h3>Terrassement</h3><p>Un terrain bien préparé, c'est une maison qui ne bouge pas en 30 ans.</p>
+        <ul><li>Fouilles & fondations</li><li>Assainissement</li><li>Drainage, vide sanitaire</li><li>Piscines & soutènement</li></ul>
+        <a href="#devis">Parler de mon projet →</a>
+      </article>
+      <article class="sheet reveal">
+        <svg viewBox="0 0 64 64"><path d="M4 34 32 10l28 24M12 28v24h40V28M18 22h28M14 26h36"/><path d="M26 52V40h12v12"/></svg>
+        <h3>Toiture</h3><p>Au sec pour les cinquante prochaines années, sans vous vendre du neuf inutile.</p>
+        <ul><li>Réfection tuile canal</li><li>Charpente traditionnelle</li><li>Recherche de fuite</li><li>Zinguerie, démoussage</li></ul>
+        <a href="#devis">Parler de mon projet →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:6%;right:6%;border-top:3px dashed var(--pen);opacity:.5}
+.step{position:relative;text-align:center}
+.step b{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 1rem;border:3px solid var(--ink);border-radius:50%;background:#fff;font:700 2.1rem Caveat;color:var(--brick)}
+.step h3{font-size:1.2rem;margin-bottom:.4rem}.step p{color:var(--soft);font-size:.97rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:#fff;border-block:2px solid var(--ink)">
+  <div class="wrap">
+    <h2 class="reveal">Votre chantier, pas à pas.</h2>
+    <div class="steps">
+      <div class="step reveal"><b>1</b><h3>On passe chez vous</h3><p>Julien vient voir, mesure et écoute. Gratuit.</p></div>
+      <div class="step reveal"><b>2</b><h3>Devis en 48 h</h3><p>Ligne par ligne, prix ferme, date de démarrage.</p></div>
+      <div class="step reveal"><b>3</b><h3>On construit</h3><p>Notre équipe seulement. Photos du chantier chaque vendredi.</p></div>
+      <div class="step reveal"><b>4</b><h3>Clés en main</h3><p>Réception ensemble, chantier propre, décennale remise.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pola{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.pol{background:#fff;padding:.8rem .8rem 3.2rem;box-shadow:0 18px 30px -16px rgba(0,0,0,.4);position:relative;transition:transform .4s ease}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}.pol:hover{transform:rotate(0) scale(1.03)}
+.pol svg{width:100%;height:auto;display:block}
+.pol figcaption{position:absolute;bottom:.5rem;left:0;right:0;text-align:center;font:700 1.35rem Caveat}
+.ph{font-size:.85rem;color:var(--soft);margin-top:1.4rem}
+@media(max-width:860px){.pola{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pola{grid-template-columns:1fr}}
+</style>
+<section class="band" id="chantiers">
+  <div class="wrap">
+    <h2 class="reveal">Quelques pages du carnet.</h2>
+    <div class="pola" id="pola"></div>
+    <p class="ph">Illustrations de maquette : à remplacer par les vraies photos des chantiers Gatti.</p>
+  </div>
+</section>
+
+<style>
+.fam{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.face{text-align:center}.face svg{width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:50%}
+.face b{display:block;font:700 1.4rem Caveat;margin-top:.4rem}.face span{font-size:.85rem;color:var(--soft)}
+.quote{margin-top:1.6rem;font:700 1.75rem/1.25 Caveat;color:var(--pen)}
+@media(max-width:860px){.fam{grid-template-columns:1fr}}
+</style>
+<section class="band" id="famille" style="background:#fff;border-block:2px solid var(--ink)">
+  <div class="wrap fam">
+    <div class="faces reveal" id="faces"></div>
+    <div class="reveal">
+      <h2>Trois générations, la même parole.</h2>
+      <p style="margin-top:1rem;color:var(--soft)">Serge a monté son premier mur à Verfeil en 1987. Philippe a ajouté le terrassement, Julien la toiture. Aujourd'hui, neuf compagnons salariés, tous du coin. Le patron vient encore sur le chantier, et c'est lui qui vous rappelle.</p>
+      <p class="quote">« Une maison, on la construit pour cinquante ans. Alors on prend le temps. » — Julien</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:3rem}
+.note{background:var(--postit);padding:1.6rem 1.4rem;box-shadow:0 14px 24px -12px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+.note:nth-child(2){background:#ffe9a8;transform:rotate(1.2deg)}.note:nth-child(3){background:#fbd6c8;transform:rotate(-.6deg)}
+.note p{font:600 1.45rem/1.2 Caveat}.note b{display:block;margin-top:1rem;font-size:.92rem}
+.small{font-size:.82rem;color:var(--soft);margin-top:1.2rem}
+@media(max-width:860px){.notes{grid-template-columns:1fr}}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2 class="reveal">Ce que les voisins nous écrivent.</h2>
+    <div class="notes">
+      <div class="note reveal"><p>« Extension livrée une semaine en avance, et les photos du vendredi, quel bonheur ! »</p><b>Sophie & Marc · Montastruc</b></div>
+      <div class="note reveal"><p>« Fuite un dimanche, bâche posée le lundi à 8 h. Prix du devis respecté à l'euro. »</p><b>Robert · Verfeil</b></div>
+      <div class="note reveal"><p>« Terrain en pente compliqué, ils ont trouvé la solution et tout expliqué simplement. »</p><b>Nadia · Lavaur</b></div>
+    </div>
+    <p class="small">Avis fictifs de maquette.</p>
+  </div>
+</section>
+
+<style>
+.zone{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.zone svg{width:100%;height:auto}
+.zone text{font:700 17px Caveat;fill:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.chips span{border:2px solid var(--ink);border-radius:999px;padding:.25rem .8rem;font-weight:600;font-size:.9rem;background:#fff}
+@media(max-width:860px){.zone{grid-template-columns:1fr}}
+</style>
+<section class="band" id="zone" style="background:#fff;border-block:2px solid var(--ink)">
+  <div class="wrap zone">
+    <div class="reveal">
+      <h2>À 25 km autour de Verfeil.</h2>
+      <p style="margin-top:1rem;color:var(--soft)">On reste près de chez nous : c'est ce qui nous permet de passer vite en cas de pépin, et de revenir dix ans après si besoin.</p>
+      <div class="chips"><span>Verfeil</span><span>Gragnague</span><span>Montastruc</span><span>Lavaur</span><span>Saint-Jean</span><span>Balma</span><span>Castelmaurou</span><span>Bonrepos-Riquet</span><span>Toulouse Est</span></div>
+    </div>
+    <svg class="reveal" viewBox="0 0 400 320" aria-label="Carte de la zone d'intervention autour de Verfeil">
+      <circle cx="200" cy="160" r="135" fill="rgba(255,217,90,.25)" stroke="var(--brick)" stroke-width="3" stroke-dasharray="10 8"/>
+      <g fill="var(--ink)"><circle cx="200" cy="160" r="8" fill="var(--brick)"/><circle cx="140" cy="110" r="4"/><circle cx="170" cy="70" r="4"/><circle cx="300" cy="120" r="4"/><circle cx="110" cy="190" r="4"/><circle cx="90" cy="215" r="4"/><circle cx="240" cy="250" r="4"/><circle cx="130" cy="150" r="4"/></g>
+      <text x="212" y="166" style="font-size:22px;fill:var(--brick)">Verfeil</text><text x="148" y="106">Gragnague</text><text x="178" y="66">Montastruc</text><text x="308" y="126">Lavaur</text><text x="40" y="186">Saint-Jean</text><text x="36" y="235">Balma</text><text x="248" y="256">Bourg-St-Bernard</text><text x="60" y="146">Castelmaurou</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem}
+form{background:#fff;border:2.5px solid var(--ink);border-radius:8px;padding:2rem;box-shadow:8px 8px 0 var(--ink)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-weight:700;font-size:.92rem;display:block;margin-bottom:.35rem}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:.85rem 1rem;border:2px solid #cfd6de;border-radius:8px;background:#fbfcfd;transition:all .25s ease}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brick);box-shadow:0 0 0 4px rgba(194,74,44,.15)}
+.full{grid-column:1/-1}.err{color:#b3261e;font-size:.82rem;min-height:1em}
+.ok{display:none;margin-top:1rem;padding:1rem;background:#e7f3e8;border-radius:8px;font-weight:600}
+.card{border:2.5px solid var(--ink);border-radius:8px;padding:1.8rem;background:var(--postit);transform:rotate(1deg)}
+.card p{margin-bottom:.7rem}
+@media(max-width:860px){.contact,.f{grid-template-columns:1fr}}
+</style>
+<section class="band" id="devis">
+  <div class="wrap">
+    <h2 class="reveal" style="margin-bottom:2.5rem">Racontez-nous votre projet.</h2>
+    <div class="contact">
+      <form novalidate id="form" class="reveal">
+        <div class="f">
+          <div><label for="n">Nom *</label><input id="n" required placeholder="Marie Dupont" autocomplete="name"><p class="err"></p></div>
+          <div><label for="t">Téléphone *</label><input id="t" type="tel" required placeholder="06 12 34 56 78" autocomplete="tel"><p class="err"></p></div>
+          <div><label for="e">E-mail *</label><input id="e" type="email" required placeholder="marie@email.fr" autocomplete="email"><p class="err"></p></div>
+          <div><label for="w">Travaux</label><select id="w"><option>Maçonnerie</option><option>Terrassement</option><option>Toiture</option><option>Plusieurs</option></select></div>
+          <div class="full"><label for="m">Votre projet *</label><textarea id="m" rows="5" required placeholder="Ex : extension de 25 m² côté jardin avec une baie vitrée…"></textarea><p class="err"></p></div>
+        </div>
+        <button class="btn" style="margin-top:1rem;width:100%;justify-content:center">Envoyer ma demande →</button>
+        <p class="ok" role="status">Merci ! Julien vous rappelle sous 48 h ouvrées.</p>
+        <p class="small">Vos données servent uniquement à vous répondre. Conservation 3 ans max.</p>
+      </form>
+      <div class="card reveal">
+        <p class="hand" style="font-size:1.8rem">Ou appelez directement :</p>
+        <p style="font-size:1.6rem;font-weight:800"><a href="tel:+33561354218">05 61 35 42 18</a></p>
+        <p>contact@gatti-batiment.fr</p>
+        <p>Chemin de la Briqueterie<br>31590 Verfeil</p>
+        <p><b>Lun–ven</b> 7h30–18h30<br><b>Sam</b> 8h–12h</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:var(--ink);color:#d6d9de;padding:3rem 0 2rem;font-size:.92rem">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem">
+    <span><b style="color:#fff">Entreprise Gatti</b> · Maçonnerie, terrassement, toiture · Verfeil (31)</span>
+    <span>Mentions légales · Site Vitrine & Co · Maquette (coordonnées fictives)</span>
+  </div>
+</footer>
+
+<script>
+{
+const b=document.querySelector('.burger'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);n.classList.toggle('open',o)});
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{b.setAttribute('aria-expanded',false);n.classList.remove('open')}));
+const house=(c1,c2,roof)=>`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="${c1}"/><circle cx="240" cy="50" r="26" fill="#ffd95a"/><path d="M0 180 Q150 150 300 180 V220 H0z" fill="#8fa77a"/><path d="M70 110 L150 55 L230 110z" fill="${roof}"/><rect x="85" y="108" width="130" height="80" fill="${c2}"/><rect x="138" y="140" width="24" height="48" fill="#22252a"/><rect x="100" y="125" width="24" height="20" fill="#cfe3f2"/><rect x="176" y="125" width="24" height="20" fill="#cfe3f2"/></svg>`;
+const P=[["Extension · Montastruc","#cfe3f2","#c96a45","#9c3a21"],["Toiture canal · Verfeil","#f3d9c5","#e2c7a6","#b14a2a"],["Longère · Bonrepos","#dde8d2","#c2593a","#7e2f1a"]];
+document.getElementById('pola').innerHTML=P.map(p=>`<figure class="pol reveal">${house(p[1],p[2],p[3])}<figcaption>${p[0]}</figcaption></figure>`).join('');
+const face=(skin,hair,cap)=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="30" fill="${skin}"/><path d="M30 56 Q60 ${cap?20:30} 90 56" fill="${hair}"/>${cap?'<path d="M28 50 Q60 22 92 50 L100 54 H28z" fill="#c24a2c"/>':''}<circle cx="50" cy="64" r="3" fill="#22252a"/><circle cx="70" cy="64" r="3" fill="#22252a"/><path d="M50 78 Q60 86 70 78" stroke="#22252a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 120 Q60 88 92 120" fill="#2f5ea8"/></svg>`;
+const F=[["Serge","fondateur, 1987","#e9c2a0","#ddd",0],["Philippe","terrassement, 1999","#e2b48f","#8a8a8a",1],["Julien","gérant, 2021","#e8bd98","#4a3426",1]];
+document.getElementById('faces').innerHTML=F.map(f=>`<div class="face">${face(f[2],f[3],f[4])}<b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const f=document.getElementById('form');
+f.addEventListener('submit',ev=>{ev.preventDefault();let ok=true;
+ f.querySelectorAll('[required]').forEach(i=>{let m='';if(!i.value.trim())m='Champ requis.';else if(i.type==='email'&&!/^\S+@\S+\.\S{2,}$/.test(i.value))m='E-mail invalide.';else if(i.type==='tel'&&!/^(?:\+33|0)[1-9](?:[\s.-]?\d{2}){4}$/.test(i.value.trim()))m='Numéro invalide.';const e=i.parentElement.querySelector('.err');if(e)e.textContent=m;if(m)ok=false});
+ if(ok){f.querySelector('.ok').style.display='block';f.reset()}});
+}
+</script>
+</body>
+</html>
