@@ -259,16 +259,10 @@ body.menu-ouvert .entete :focus-visible { outline-color: var(--c-accent); box-sh
 .hero__ligne { margin-top: var(--s-4); font-size: .95rem; color: var(--c-texte-2); display: flex; gap: .6rem; align-items: center; }
 .hero__ligne svg { width: 20px; height: 20px; color: var(--c-primaire); flex: none; }
 .mur { margin-top: var(--s-6); }
-.mur svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Mur du hero : rendu WebGL (js/mur.js), repli canvas 2D */
+.mur__scene { position: relative; width: 100%; aspect-ratio: 375 / 215; overflow: hidden; background: var(--c-fond); }
+.mur canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .mur figcaption { font-size: .85rem; color: var(--c-texte-2); padding: .6rem 1.25rem 1rem; border-top: 1px solid var(--c-bordure); max-width: 60ch; }
-#wall { min-height: 120px; }
-#wall .b, #wall .lip, #wall .bed, #wall .tool, #wall .t, #wall .strike { transform-box: fill-box; }
-#wall .lip { transform-origin: 50% 0; }
-#wall .bed, #wall .strike { transform-origin: 0 50%; }
-#wall .t { transform-origin: 50% 100%; }
-#wall .cote { stroke-dasharray: 1; stroke-dashoffset: 0; }
-#wall text { font: 700 13px var(--f-texte); fill: var(--c-texte-2); }
-#wall.etroit text { font-size: 19px; }
 
 /* Bandeau brique sous le hero */
 .bandeau--brique { position: relative; background: var(--c-primaire); color: #fff; }
@@ -308,11 +302,8 @@ body.menu-ouvert .entete :focus-visible { outline-color: var(--c-accent); box-sh
 .ph--11 { aspect-ratio: 1 / 1; }
 .legende { font-size: var(--fs-petit); line-height: var(--lh-petit); color: var(--c-texte-2); border-top: 1px solid var(--c-bordure); padding-top: var(--s-2); margin-top: var(--s-2); }
 
-/* ---------- 10. Le cordeau entre deux sections ---------- */
-.cordeau { position: relative; height: 44px; width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
-.cordeau svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cordeau__fil { fill: none; stroke: var(--c-accent); stroke-width: 2; }
-.cordeau__broche { fill: var(--c-texte-2); }
+/* ---------- 10. Filet statique entre deux sections ---------- */
+.filet { border: 0; border-top: 1px solid var(--c-bordure); margin: 0; }
 
 /* ---------- 11. Mot de Julien ---------- */
 .julien { display: grid; gap: var(--s-6); }
@@ -691,6 +682,7 @@ body.a-barre { padding-bottom: 68px; }
   }
   .hero__texte { grid-column: 2; width: auto; margin: 0; padding: 0 var(--s-7) var(--s-7) 0; }
   .mur { grid-column: 3 / 5; margin: 0; }
+  .mur__scene { aspect-ratio: 640 / 520; }
   .mur figcaption { margin-inline: 0; }
 
   .bandeau__grille { grid-template-columns: 7fr 5fr; }
@@ -816,6 +808,7 @@ body.a-barre { padding-bottom: 68px; }
 @media (min-width: 1024px) { .avap__cadre { aspect-ratio: 600 / 300; } }
 .avap__cadre { position: relative; aspect-ratio: 600 / 360; overflow: hidden; background: var(--c-mortier); --p: 58%; }
 .avap__couche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.avap__cadre { background: var(--c-mortier) var(--motif-foraine) 0 0 / 132px 42px; }
 .avap__apres { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .avap__ligne { position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: var(--c-surface); box-shadow: 0 0 0 1px rgba(42, 32, 27, .35); pointer-events: none; }
 .avap__poignee {
@@ -826,19 +819,11 @@ body.a-barre { padding-bottom: 68px; }
 .avap__poignee::before, .avap__poignee::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; border: 6px solid transparent; margin-top: -6px; }
 .avap__poignee::before { left: 5px; border-right-color: var(--c-accent); }
 .avap__poignee::after { right: 5px; border-left-color: var(--c-accent); }
-.avap__outil { position: absolute; top: 38%; height: 26%; width: auto; aspect-ratio: 24 / 120; left: var(--p); margin-left: -4px; opacity: 0; pointer-events: none; transform-origin: 50% 90%; }
-.avap__trainee {
-  /* Chaux fraîche tirée dans le joint derrière le fer (position exacte recalée sur le joint en JS) */
-  position: absolute; top: 39%; bottom: 37%; width: 64px; left: calc(var(--p) - 64px); opacity: 0; pointer-events: none;
-  background: var(--c-surface);
-  clip-path: polygon(0 45%, 30% 20%, 100% 0, 100% 100%, 30% 80%, 0 55%);
-}
 .avap__etiq { position: absolute; top: 12px; padding: 4px 10px; background: var(--c-texte); color: #fff; font-weight: 700; font-size: .875rem; line-height: 1.3; pointer-events: none; }
 .avap__etiq--apres { left: 12px; border-left: 4px solid var(--c-accent); }
 .avap__etiq--avant { right: 12px; }
 .avap__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none; }
 .avap__cadre:has(.avap__range:focus-visible) { outline: 3px solid var(--c-texte); outline-offset: 2px; box-shadow: var(--focus); }
-.avap.en-cours .avap__poignee { opacity: 0; }
 .avap figcaption { max-width: var(--mesure); }
 .avap__note { display: block; font-style: italic; margin-top: var(--s-1); }
 
@@ -856,3 +841,5 @@ body.a-barre { padding-bottom: 68px; }
 @media (min-width: 1024px) {
   h1 { letter-spacing: -.04em; line-height: .92; }
 }
+/* Avant/après : cadre moins haut sur bureau (placé après la règle de base pour l'emporter) */
+@media (min-width: 1024px) { .avap__cadre { aspect-ratio: 600 / 300; } }

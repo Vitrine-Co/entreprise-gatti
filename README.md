@@ -10,7 +10,7 @@ Réalisé avec une équipe d'agents : rédaction, direction artistique (3 pistes
 `refonte/` : versions précédentes (V1 à V6) pour comparaison.
 
 ## Animations
-Une seule fois, coupées par `prefers-reduced-motion` : cordeau qui se tend et vibre, fer à joint qui lisse les joints, tuiles du chaperon qui se calent (accueil) ; avant/après avec fer à joint, joints ciment → joints à la chaux (chantiers) ; filet-cordeau entre sections ; frise en strates qui se tassent.
+Une seule fois, coupées par `prefers-reduced-motion` : lumière rasante du soleil qui balaie un mur de brique foraine rendu en WebGL (accueil) ; avant/après rendu par le même moteur, joints ciment → joints à la chaux (chantiers) ; frise en strates qui se tassent.
 
 ## Avant une mise en ligne réelle
 - Remplacer `YOUR_FORM_ID` dans `contact.html` par l'identifiant Formspree.
