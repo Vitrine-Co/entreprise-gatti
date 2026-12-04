@@ -258,11 +258,7 @@ body.menu-ouvert .entete :focus-visible { outline-color: var(--c-accent); box-sh
 .hero .actions .btn { flex: 1 1 100%; }
 .hero__ligne { margin-top: var(--s-4); font-size: .95rem; color: var(--c-texte-2); display: flex; gap: .6rem; align-items: center; }
 .hero__ligne svg { width: 20px; height: 20px; color: var(--c-primaire); flex: none; }
-.mur { margin-top: var(--s-6); }
 /* Mur du hero : rendu WebGL (js/mur.js), repli canvas 2D */
-.mur__scene { position: relative; width: 100%; aspect-ratio: 375 / 215; overflow: hidden; background: var(--c-fond); }
-.mur canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.mur figcaption { font-size: .85rem; color: var(--c-texte-2); padding: .6rem 1.25rem 1rem; border-top: 1px solid var(--c-bordure); max-width: 60ch; }
 
 /* Bandeau brique sous le hero */
 .bandeau--brique { position: relative; background: var(--c-primaire); color: #fff; }
@@ -615,7 +611,6 @@ body.a-barre { padding-bottom: 68px; }
   .logo b { font-size: 1.75rem; }
 
   .hero .actions .btn { flex: 0 0 auto; }
-  .mur figcaption { padding-inline: 0; margin-inline: 2.5rem; }
 
   .bandeau__grille { grid-template-columns: 7fr 5fr; align-items: center; padding-block: var(--s-8); }
   .escalier { display: grid; justify-items: start; font: 700 clamp(2.2rem, 1rem + 3vw, 3.6rem)/1 var(--f-titre); letter-spacing: var(--ls-h1); color: color-mix(in srgb, var(--c-foraine) 55%, #fff); }
@@ -681,10 +676,7 @@ body.a-barre { padding-bottom: 68px; }
     grid-template-columns: minmax(1.25rem, 1fr) minmax(0, calc(var(--max) * 5 / 11.4)) minmax(0, calc(var(--max) * 6.4 / 11.4)) minmax(0, 1fr);
   }
   .hero__texte { grid-column: 2; width: auto; margin: 0; padding: 0 var(--s-7) var(--s-7) 0; }
-  .mur { grid-column: 3 / 5; margin: 0; }
   .trio { grid-column: 3 / 5; margin: 0; gap: 10px; align-self: stretch; }
-  .mur__scene { aspect-ratio: 640 / 520; }
-  .mur figcaption { margin-inline: 0; }
 
   .bandeau__grille { grid-template-columns: 7fr 5fr; }
 
@@ -836,7 +828,6 @@ body.a-barre { padding-bottom: 68px; }
 @media (max-width: 767px) {
   .hero__ligne { display: none; }
   .hero__chapo { margin: var(--s-3) 0 var(--s-4); }
-  .mur { margin-top: var(--s-4); }
 }
 /* Grand écran : titres plus serrés, plus de caractère */
 @media (min-width: 1024px) {
