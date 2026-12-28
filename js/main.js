@@ -79,8 +79,14 @@
   }
 
   /* ---------- Prestations (Nos travaux) : repliées sur téléphone, sauf la première de chaque métier ---------- */
-  if (matchMedia('(max-width: 767px)').matches) $$('.prestations details:not(:first-child)').forEach(d => { d.open = false; });
-  else $$('.prestations summary').forEach(s => { s.tabIndex = -1; s.addEventListener('click', e => e.preventDefault()); });
+  const petit = matchMedia('(max-width: 767px)');
+  const replier = () => {
+    $$('.prestations details').forEach(d => { d.open = !petit.matches || !d.previousElementSibling; });
+    $$('.prestations summary').forEach(s => { s.tabIndex = petit.matches ? 0 : -1; });
+  };
+  replier();
+  petit.addEventListener('change', replier);
+  $$('.prestations summary').forEach(s => s.addEventListener('click', e => { if (!petit.matches) e.preventDefault(); }));
 
   /* ---------- Avant / après (page Chantiers) : deux images superposées, une séparation à glisser ---------- */
   document.querySelectorAll('[data-avap]').forEach(fig => {
