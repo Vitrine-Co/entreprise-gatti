@@ -163,7 +163,7 @@
     const q = new URLSearchParams(location.search);
     const travaux = q.get('travaux');
     if (travaux) { const c = form.querySelector(`input[name="travaux[]"][value="${CSS.escape(travaux)}"]`); if (c) c.checked = true; }
-    if (q.get('objet') === 'visite-chantier') { const o = $('#objet'); if (o) o.value = 'Demande à voir un chantier'; }
+    if (q.get('objet') === 'visite-chantier') { const o = $('#objet'); if (o) o.value = 'Demande à voir un chantier'; const t = $('h1'), i = $('.tete .intro'); if (t) t.textContent = 'Voir un chantier en vrai'; if (i) i.textContent = 'Laissez votre nom et votre téléphone, et dites-moi quel chantier vous intéresse. Je demande au client et je vous rappelle.'; }
 
     const MSG = {
       requis: 'Ce champ est obligatoire.',
