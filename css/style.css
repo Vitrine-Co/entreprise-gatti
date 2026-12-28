@@ -65,7 +65,7 @@
   --assise-survol: 0 5px 0 var(--c-primaire-survol);
   --assise-active: 0 1px 0 var(--c-primaire-survol);
   --focus: 0 0 0 7px var(--c-accent);
-  --filtre-photo: saturate(.92) sepia(.08) contrast(1.03);
+  --filtre-photo: saturate(.8) sepia(.18) contrast(1.03);
 
   /* Mouvement */
   --ease-gravite: cubic-bezier(.55, 0, 1, .45);
@@ -724,8 +724,9 @@ body.a-barre { padding-bottom: 68px; }
   .photos-metier { position: sticky; top: var(--s-5); }
 
   .contact-grille { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-8) var(--gouttiere); }
-  .contact-grille { grid-template-rows: auto 1fr; }
-  .formulaire { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .contact-grille { grid-template-rows: auto auto 1fr; }
+  .formulaire { grid-column: 1 / 8; grid-row: 1 / 4; }
+  .contact-grille > .suite { grid-column: 8 / 13; grid-row: 3; }
   .coords { grid-column: 8 / 13; grid-row: 1; }
   .coords--2 { grid-row: 2; }
   .envoi .btn { width: auto; }
@@ -906,7 +907,7 @@ h1, h2, h3 { text-wrap: balance; }
 .pied ul a.pied__tel { padding-block: .6rem; }
 
 .bande-photo { margin: 0; }
-.bande-photo img { width: 100%; height: clamp(220px, 34vw, 500px); object-fit: cover; object-position: 50% 30%; display: block; filter: var(--filtre-photo); }
+.bande-photo img { width: 100%; height: clamp(200px, 36vw, 560px); object-fit: cover; object-position: 30% 50%; display: block; filter: var(--filtre-photo); }
 .section__tete { margin-bottom: var(--s-6); }
 /* Le rang de briques reste sous les titres d'ouverture, pas sous les titres de fin de page */
 .appel-page .h2-assise, .duo .h2-assise, .suite .h2-assise { padding-bottom: 0; }
@@ -927,7 +928,17 @@ h1, h2, h3 { text-wrap: balance; }
 @media (min-width: 768px) { .membre { grid-template-columns: 180px 1fr; } }
 .eng { text-wrap: balance; }
 
-.coords .suite { margin-top: 0; }
+.contact-grille > .suite { margin-top: 0; }
+.contact-grille > .suite h2 { font-size: var(--fs-h3); }
+.maison-coupe { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .maison-coupe { max-width: none; width: calc(100% + 2 * var(--marge, 20px)); margin-inline: calc(-1 * var(--marge, 20px)); }
+  .bandeau__grille { padding-bottom: 0; }
+  .chantiers--accueil .chantier:nth-child(n+3) { display: none; }
+}
+@media (min-width: 768px) {
+  .bandeau__grille { grid-template-columns: 5fr 7fr; padding-block: var(--s-7); }
+}
 @media (min-width: 1024px) {
   .appel-page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-7); max-width: none; }
   .appel-page > h2 { grid-row: 1 / span 3; }
