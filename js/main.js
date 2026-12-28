@@ -177,7 +177,7 @@
       telephone: v => !v.trim() ? MSG.requis : (/^(?:(?:\+|00)33|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : MSG.tel),
       email: v => !v.trim() ? '' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : MSG.email),
       commune: v => v.trim() ? '' : MSG.commune,
-      message: v => !v.trim() ? MSG.requis : '',
+      message: () => '',
       consentement: (v, inp) => inp.checked ? '' : MSG.requis
     };
     const verifier = (nom, afficher = true) => {
