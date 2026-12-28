@@ -1,22 +1,9 @@
-/* ==========================================================================
-   Entreprise Gatti : script unique (JavaScript vanilla, sans dépendance)
-   Menu mobile, scroll doux, barre d'appel, animations « réalistes »
-   (strates, niveau), filtres, formulaire, horaires, année. Avant/après : deux images.
-   ========================================================================== */
+/* Entreprise Gatti : menu, barre d’appel, filtres, horaires et formulaires (sans dépendance). */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
-
-  /* Déclencheur unique : lance run() une seule fois quand el est visible */
-  const uneFois = (el, run, seuil = .35) => {
-    if (!('IntersectionObserver' in window)) { run(); return; }
-    const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { io.disconnect(); run(); }
-    }, { threshold: seuil });
-    io.observe(el);
-  };
 
   /* ---------- Année automatique ---------- */
   $$('[data-annee]').forEach(n => { n.textContent = new Date().getFullYear(); });
@@ -61,17 +48,17 @@
   }));
 
   /* ---------- Barre d'appel mobile ----------
-     Accueil : cachée tant que les boutons du hero sont visibles.
+     Accueil : cachée tant que la demande de devis est visible.
      Autres pages : apparaît après 400 px de défilement. */
   const barre = $('.barre-appel');
   if (barre) {
     const montrer = v => barre.classList.toggle('visible', v);
-    const boutonsHero = $('.hero .actions');
-    if (boutonsHero && 'IntersectionObserver' in window) {
+    const demande = $('.rapide');
+    if (demande && 'IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         // visible seulement si les boutons sont sortis par le haut de l'écran
         montrer(!e.isIntersecting && e.boundingClientRect.top < 0);
-      }).observe(boutonsHero);
+      }).observe(demande);
     } else {
       const maj = () => montrer(scrollY > 400);
       maj(); addEventListener('scroll', maj, { passive: true });
@@ -88,58 +75,17 @@
   petit.addEventListener('change', replier);
   $$('.prestations summary').forEach(s => s.addEventListener('click', e => { if (!petit.matches) e.preventDefault(); }));
 
-  /* ---------- Avant / après (page Chantiers) : deux images superposées, une séparation à glisser ---------- */
-  document.querySelectorAll('[data-avap]').forEach(fig => {
-    const cadre = fig.querySelector('.avap__cadre'), range = fig.querySelector('.avap__range');
-    const poser = v => {
-      cadre.style.setProperty('--p', v + '%');
-      range.value = Math.round(v);
-      range.setAttribute('aria-valuetext', Math.round(v) + ' % des joints refaits à la chaux');
-    };
-    let anim = 0, touche = false;
-    range.addEventListener('input', () => { touche = true; cancelAnimationFrame(anim); poser(+range.value); });
-    if (reduce || !('IntersectionObserver' in window)) return;
-    const FIN = 58, D = 1600;
-    poser(0);
-    /* Un seul balayage doux quand la figure est visible */
-    const io = new IntersectionObserver(es => {
-      if (!es.some(e => e.isIntersecting)) return;
-      io.disconnect();
-      if (touche) return;
-      let t0 = 0;
-      const pas = now => {
-        if (!t0) t0 = now;
-        const k = Math.min(1, (now - t0) / D);
-        poser(FIN * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2));
-        if (k < 1) anim = requestAnimationFrame(pas);
-      };
-      anim = requestAnimationFrame(pas);
-    }, { threshold: .5 });
-    io.observe(cadre);
-  });
-
-  /* ---------- Frise en strates (page entreprise) : la terre se tasse ---------- */
-  const strates = $('.strates');
-  if (strates && !reduce && 'IntersectionObserver' in window) {
-    strates.classList.add('attente');
-    uneFois(strates, () => { strates.classList.remove('attente'); strates.classList.add('tasse'); }, .3);
-  }
-
   /* ---------- Filtres de la galerie ---------- */
   const galerie = $('#galerie');
   if (galerie) {
     const items = $$('.chantier', galerie), vide = $('.vide'), compte = $('.compte');
-    // Appareillage 7/5 puis 5/7 recalculé sur les seuls chantiers visibles
-    const appareiller = () => items.filter(i => !i.hidden).forEach((it, n) => it.classList.toggle('large', n % 4 === 0 || n % 4 === 3));
     const filtrer = cat => {
       let n = 0;
       items.forEach(it => { const ok = cat === 'tous' || it.dataset.metier === cat; it.hidden = !ok; if (ok) n++; });
       vide.hidden = n > 0;
       compte.textContent = n > 1 ? `${n} chantiers affichés` : `${n} chantier affiché`;
-      appareiller();
     };
     $$('input[name="filtre"]').forEach(r => r.addEventListener('change', () => filtrer(r.value)));
-    appareiller();
   }
 
   /* ---------- Horaires du jour (heure de Paris) ---------- */
@@ -155,6 +101,29 @@
     // Samedi après midi et dimanche : le prochain rappel est lundi matin
     const ferme = (j === 6 && min >= 720) || j === 0 ? 'Fermé, je rappelle lundi matin. Urgence toiture\u00a0: appelez quand même.' : 'Fermé, je rappelle dès demain matin';
     if (statut) { statut.hidden = false; statut.classList.toggle('ouvert', ouvert); statut.textContent = ouvert ? 'Ouvert en ce moment' : ferme; }
+  }
+
+  /* ---------- Accueil : demande de rappel en trois champs ---------- */
+  const rapide = $('#form-rapide');
+  if (rapide) {
+    rapide.setAttribute('novalidate', '');
+    const tests = {
+      commune: v => v.trim() ? '' : 'Indiquez la commune.',
+      telephone: v => /^(?:(?:\+|00)33|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Numéro à 10 chiffres.'
+    };
+    const voir = n => {
+      const inp = rapide.elements[n], champ = inp.closest('.champ'), m = tests[n](inp.value);
+      champ.classList.toggle('erreur', !!m); inp.setAttribute('aria-invalid', String(!!m)); $('.msg-erreur span', champ).textContent = m;
+      return !m;
+    };
+    Object.keys(tests).forEach(n => rapide.elements[n].addEventListener('input', () => { if (rapide.elements[n].closest('.champ').classList.contains('erreur')) voir(n); }));
+    rapide.addEventListener('submit', e => {
+      const ko = Object.keys(tests).filter(n => !voir(n));
+      if (ko.length) { e.preventDefault(); rapide.elements[ko[0]].focus(); return; }
+      if (!rapide.hasAttribute('data-demo')) return;           // vrai site : envoi classique à Formspree
+      e.preventDefault();
+      const fin = $('#rapide-ok'); rapide.hidden = true; fin.hidden = false; fin.focus();
+    });
   }
 
   /* ---------- Formulaire de devis : validation + envoi Formspree ---------- */
@@ -216,7 +185,6 @@
         e.preventDefault();
         const conf = $('#confirmation');
         form.hidden = true; conf.hidden = false;
-        if (!reduce) conf.classList.add('anime');
         conf.focus(); conf.scrollIntoView({ block: 'center' });
         return;
       }
@@ -228,11 +196,10 @@
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(r => {
           if (!r.ok) throw new Error(r.status);
-          // Succès : le formulaire est remplacé par le niveau à bulle qui se stabilise
+          // Succès : le formulaire est remplacé par la confirmation
           const conf = $('#confirmation');
           form.hidden = true; conf.hidden = false;
-          if (!reduce) conf.classList.add('anime');
-          conf.focus();
+            conf.focus();
         })
         .catch(() => {
           erreurEnvoi.hidden = false;
