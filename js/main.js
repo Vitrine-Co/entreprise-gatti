@@ -58,10 +58,7 @@
       charger(vues[i]);
       [vues, sms].forEach(l => l.forEach((n, j) => n.classList.toggle('on', i === j)));
       boutons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
-      const li = boutons[i].parentNode, ol = li.parentNode;
-      if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: li.offsetLeft - ol.offsetLeft - 60, behavior: reduce ? 'auto' : 'smooth' });
     };
-    const ol0 = $('ol', film); ol0.scrollLeft = $('[aria-pressed="true"]', film).parentNode.offsetLeft - ol0.offsetLeft - 60;
     boutons.forEach((b, i) => {
       b.addEventListener('click', () => montrerSemaine(i));
       b.addEventListener('keydown', e => {
@@ -139,6 +136,7 @@
   if (rapide) {
     rapide.setAttribute('novalidate', '');
     const tests = {
+      travaux: v => v ? '' : 'Choisissez les travaux.',
       commune: v => v.trim() ? '' : 'Indiquez la commune.',
       telephone: v => /^(?:(?:\+|00)33|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Numéro à 10 chiffres.'
     };
@@ -148,6 +146,7 @@
       return !m;
     };
     Object.keys(tests).forEach(n => rapide.elements[n].addEventListener('input', () => { if (rapide.elements[n].closest('.champ').classList.contains('erreur')) voir(n); }));
+    rapide.elements.travaux.addEventListener('change', e => { $('.rapide__fuite').hidden = !e.target.value.startsWith('Toiture'); });
     rapide.addEventListener('submit', e => {
       const ko = Object.keys(tests).filter(n => !voir(n));
       if (ko.length) { e.preventDefault(); rapide.elements[ko[0]].focus(); return; }
@@ -176,7 +175,7 @@
     const regles = {
       nom: v => v.trim().length >= 2 ? '' : MSG.nom,
       telephone: v => !v.trim() ? MSG.requis : (/^(?:(?:\+|00)33|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : MSG.tel),
-      email: v => !v.trim() ? MSG.requis : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : MSG.email),
+      email: v => !v.trim() ? '' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : MSG.email),
       commune: v => v.trim() ? '' : MSG.commune,
       message: v => !v.trim() ? MSG.requis : '',
       consentement: (v, inp) => inp.checked ? '' : MSG.requis
