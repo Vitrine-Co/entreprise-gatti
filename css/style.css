@@ -102,6 +102,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--vert);outline-of
 .photos{display:grid;grid-template-columns:repeat(6,1fr);gap:44px 24px;margin:26px 0 56px}.photos .chantier-photo{display:block;border:0;padding:0;grid-column:span 3}.photos .chantier-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}.photos h3{margin-top:16px}.chantier__ou{font-weight:600;color:var(--brique)}
 @media(max-width:620px){.photos .chantier-photo{grid-column:1/-1}.photos{gap:36px}}
 
+.chantiers-page:not(:has([value=tous]:checked)):has([value=terrassement]:checked) .photos .chantier-photo{grid-column:1/-1}.chantiers-page:has([value=terrassement]:checked) .photos img{aspect-ratio:2/1}
+.brique{background:var(--brique)}.brique .btn:not(.btn--trait){background:#fff;color:var(--nuit)}.brique .btn:not(.btn--trait):hover{background:#f3e4e0}
+
 /* Avis */
 .avis{display:grid;grid-template-columns:7fr 5fr;gap:44px clamp(32px,6vw,90px);padding-block:var(--haut)}.avis h2{grid-column:1/-1}
 .avis__grand p{font:600 clamp(1.5rem,1.1rem + 1.4vw,2.1rem)/1.3 var(--titre);max-width:30ch}.avis figcaption{margin-top:16px;color:#c3d2c9}.avis figcaption b{color:#fff}
@@ -144,6 +147,7 @@ details[open]>summary:after{transform:translateY(3px) rotate(225deg)}
 @media(max-width:767px){.barre-appel.cachee{visibility:hidden!important;transform:translateY(110%)!important}}
 
 /* Contact */
+#devis,#form-devis,.formulaire .champ,.formulaire input,.formulaire textarea{scroll-margin-top:130px}h1:focus{outline:0}
 .contact{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px clamp(32px,7vw,110px);align-items:start}
 .contact aside h2{font-size:1.6rem}.contact aside>div+div{margin-top:36px;padding-top:32px;border-top:1px solid var(--filet)}.contact aside p,.contact address{margin-top:8px}
 .urgence{background:var(--nuit);color:#fff;padding:24px 28px;margin-bottom:44px}.urgence h2{font-size:1.6rem}.urgence p{margin-top:8px}.urgence a{font-weight:700}
@@ -168,7 +172,8 @@ input[type=checkbox]{width:22px;height:22px;flex:none;margin:0;accent-color:var(
 .pied__bas{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:44px;padding-top:22px;border-top:1px solid #3c5347;font-size:.9375rem}
 @media(max-width:900px){.pied__cols{grid-template-columns:1fr 1fr}}@media(max-width:480px){.pied__cols{grid-template-columns:1fr}.pied li a{padding:10px 0}}
 .barre-appel{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(var(--marge),calc((100vw - 1440px)/2 + var(--marge)));background:var(--nuit);transform:translateY(-110%);visibility:hidden;transition:transform .2s,visibility .2s}
-.barre-appel .btn{min-height:46px;padding:8px 20px;gap:.3em}.barre-appel.visible{transform:none;visibility:visible}.barre-appel .logo b{font-size:1.4rem;padding:7px 14px 9px}.barre__court{display:none}
+.barre-appel .btn{min-height:46px;padding:8px 20px;gap:.3em}.barre-appel.visible{transform:none;visibility:visible}.barre-appel .logo b{font-size:1.4rem;padding:7px 14px 9px}.barre__court{display:none}.barre__nav{display:flex;gap:26px;margin-right:auto;margin-left:20px}.barre__nav a{color:#fff;font-weight:500;text-decoration:none;padding:10px 0}.barre__nav a:hover{text-decoration:underline;text-underline-offset:.4em}@media(max-width:1099px){.barre__nav{display:none}}
+.barre-appel :focus-visible{outline-color:#fff}
 @media(max-width:767px){.barre-appel .logo,.barre__num{display:none}.barre__court{display:inline}.barre-appel{inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));transform:translateY(110%)}.barre-appel .btn{min-height:50px;padding:8px}.menu-ouvert .barre-appel{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(var(--marge),calc((100vw - 1440px)/2 + var(--marge)));background:var(--nuit);transform:translateY(-110%);visibility:hidden;transition:transform .2s,visibility .2s}
 .barre-appel .btn{min-height:46px;padding:8px 20px;gap:.3em}.barre-appel.visible{transform:none;visibility:visible}.barre-appel .logo b{font-size:1.4rem;padding:7px 14px 9px}.barre__court{display:none}.pied .wrap{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{transition:none!important;animation:none!important}}
