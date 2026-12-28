@@ -101,7 +101,7 @@
     const ouvert = (j >= 1 && j <= 5 && min >= 450 && min < 1110) || (j === 6 && min >= 480 && min < 720);
     const statut = $('.statut');
     // Samedi après midi et dimanche : le prochain rappel est lundi matin
-    const ferme = (j === 6 && min >= 720) || j === 0 ? 'Fermé, je rappelle lundi matin. Urgence toiture\u00a0: appelez quand même.' : 'Fermé, je rappelle dès demain matin';
+    const ferme = (j === 6 && min >= 720) || j === 0 ? 'Fermé, je rappelle lundi matin. Urgence toiture\u00a0: appelez quand même.' : 'Fermé, je rappelle dès ' + (min < 720 ? 'ce' : 'demain') + ' matin';
     if (statut) { statut.hidden = false; statut.classList.toggle('ouvert', ouvert); statut.textContent = ouvert ? 'Ouvert en ce moment' : ferme; }
   }
 
@@ -142,15 +142,14 @@
       nom: 'Indiquez votre nom, que je sache qui rappeler.',
       tel: 'Ce numéro semble incomplet. Format attendu : 06 12 34 56 78.',
       email: 'Cette adresse e-mail ne semble pas valide. Vérifiez qu\'il y a bien un @ et un point.',
-      commune: 'Indiquez la commune du chantier.',
-      court: 'Ajoutez quelques mots sur le projet, même approximatifs.'
+      commune: 'Indiquez la commune du chantier.'
     };
     const regles = {
       nom: v => v.trim().length >= 2 ? '' : MSG.nom,
       telephone: v => !v.trim() ? MSG.requis : (/^(?:(?:\+|00)33|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : MSG.tel),
       email: v => !v.trim() ? MSG.requis : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : MSG.email),
       commune: v => v.trim() ? '' : MSG.commune,
-      message: v => !v.trim() ? MSG.requis : (v.trim().length >= 15 ? '' : MSG.court),
+      message: v => !v.trim() ? MSG.requis : '',
       consentement: (v, inp) => inp.checked ? '' : MSG.requis
     };
     const verifier = (nom, afficher = true) => {
