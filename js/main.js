@@ -78,6 +78,10 @@
     }
   }
 
+  /* ---------- Prestations (Nos travaux) : repliées sur téléphone, sauf la première de chaque métier ---------- */
+  if (matchMedia('(max-width: 767px)').matches) $$('.prestations details:not(:first-child)').forEach(d => { d.open = false; });
+  else $$('.prestations summary').forEach(s => { s.tabIndex = -1; s.addEventListener('click', e => e.preventDefault()); });
+
   /* ---------- Avant / après (page Chantiers) : deux images superposées, une séparation à glisser ---------- */
   document.querySelectorAll('[data-avap]').forEach(fig => {
     const cadre = fig.querySelector('.avap__cadre'), range = fig.querySelector('.avap__range');

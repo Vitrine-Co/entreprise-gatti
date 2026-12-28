@@ -55,7 +55,7 @@
   /* Espacements (base 4 px) */
   --s-1: .25rem;  --s-2: .5rem;  --s-3: .75rem;  --s-4: 1rem;  --s-5: 1.5rem;
   --s-6: 2rem;    --s-7: 3rem;   --s-8: 4rem;    --s-9: 6rem;  --s-10: 8rem;
-  --section: clamp(3.25rem, 2rem + 4.5vw, 5.5rem);
+  --section: clamp(3rem, 2rem + 3vw, 4.5rem);
   --max: 1240px;
   --gouttiere: 2rem;
   --rayon: 2px;
@@ -448,9 +448,17 @@ body.a-barre { padding-bottom: 68px; }
 .metier-section h2 svg { width: 44px; height: 44px; color: var(--c-primaire); flex: none; }
 .sf-grille { display: grid; gap: var(--s-7); }
 .prestations { border-top: 2px solid var(--c-texte); margin-top: var(--s-6); }
-.prestations div { padding: var(--s-4) 0; border-bottom: 1px solid var(--c-bordure); }
-.prestations dt { font-weight: 700; font-size: 1.1rem; }
-.prestations dd { margin-top: var(--s-1); max-width: 60ch; }
+.prestations details { border-bottom: 1px solid var(--c-bordure); }
+.prestations summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); min-height: 52px; padding: var(--s-3) 0; cursor: pointer; list-style: none; }
+.prestations summary::-webkit-details-marker { display: none; }
+.prestations h3 { font: 700 1.1rem/1.3 var(--f-texte); letter-spacing: 0; max-width: none; }
+.prestations summary svg { flex: none; color: var(--c-primaire); transition: transform var(--t-ui) var(--ease-ui); }
+.prestations details[open] summary svg { transform: rotate(45deg); }
+.prestations p { max-width: 60ch; padding-bottom: var(--s-4); }
+@media (min-width: 768px) {
+  .prestations summary { cursor: default; min-height: 0; padding: var(--s-4) 0 var(--s-1); }
+  .prestations summary svg { display: none; }
+}
 .note-artisan { margin-top: var(--s-6); background: var(--c-texte); color: var(--c-sur-sombre); padding: var(--s-5); border-left: 6px solid var(--c-accent); }
 .note-artisan p { font-style: italic; font-size: 1.1rem; }
 .note-artisan footer { margin-top: var(--s-3); font-size: var(--fs-petit); font-weight: 700; color: #fff; }
@@ -896,3 +904,25 @@ body.a-barre { padding-bottom: 68px; }
 h1, h2, h3 { text-wrap: balance; }
 .logo small, .entete__tel small { font-size: .875rem; }
 .pied ul a.pied__tel { padding-block: .6rem; }
+
+.bande-photo { height: clamp(200px, 30vw, 420px); overflow: hidden; }
+.bande-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; filter: var(--filtre-photo); }
+.section__tete { margin-bottom: var(--s-6); }
+/* Le rang de briques reste sous les titres d'ouverture, pas sous les titres de fin de page */
+.appel-page .h2-assise, .duo .h2-assise, .suite .h2-assise { padding-bottom: 0; }
+.appel-page .h2-assise::after, .duo .h2-assise::after, .suite .h2-assise::after { display: none; }
+.champs-note:has(~ #form-devis[hidden]) { display: none; }
+#confirmation { margin-top: var(--s-5); }
+@media (min-width: 560px) and (max-width: 1023px) {
+  .entete__tel { display: block; margin-left: auto; text-decoration: none; text-align: right; line-height: 1.15; padding-block: .35rem; position: relative; }
+  .entete__tel small { display: block; color: var(--c-texte-2); }
+  .entete__tel b { font: 700 1.3rem var(--f-titre); color: var(--c-primaire); }
+  .entete .burger { order: 3; margin-left: 0; }
+  body.menu-ouvert .entete__tel { visibility: hidden; }
+}
+@media (min-width: 1024px) {
+  .avap { display: grid; grid-template-columns: minmax(0, 820px) 1fr; gap: var(--s-6); align-items: end; max-width: none; }
+  .avap figcaption { font-size: 1rem; margin: 0; }
+}
+@media (min-width: 768px) { .membre { grid-template-columns: 180px 1fr; } }
+.eng { text-wrap: balance; }
