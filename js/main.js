@@ -47,6 +47,37 @@
     history.pushState(null, '', id);
   }));
 
+  /* ---------- Accueil : une photo et un message par semaine ---------- */
+  const film = $('.film');
+  if (film) {
+    const vues = $$('.vue'), sms = $$('.sms'), boutons = $$('button', film);
+    // Les autres grandes photos ne sont chargées qu'au premier geste
+    const charger = v => { if (v.dataset.src) { v.srcset = v.dataset.srcset; v.src = v.dataset.src; delete v.dataset.src; } };
+    ['pointerover', 'touchstart', 'focusin'].forEach(t => $('.hero').addEventListener(t, () => vues.forEach(charger), { once: true, passive: true }));
+    const montrerSemaine = i => {
+      charger(vues[i]);
+      [vues, sms].forEach(l => l.forEach((n, j) => n.classList.toggle('on', i === j)));
+      boutons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      const li = boutons[i].parentNode, ol = li.parentNode;
+      if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: li.offsetLeft - ol.offsetLeft - 60, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const ol0 = $('ol', film); ol0.scrollLeft = $('[aria-pressed="true"]', film).parentNode.offsetLeft - ol0.offsetLeft - 60;
+    boutons.forEach((b, i) => {
+      b.addEventListener('click', () => montrerSemaine(i));
+      b.addEventListener('keydown', e => {
+        const j = i + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0);
+        if (j !== i && boutons[j]) { e.preventDefault(); boutons[j].focus(); montrerSemaine(j); }
+      });
+    });
+    // Au doigt sur la photo
+    let x0 = null; const zone = $('.vues');
+    zone.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    zone.addEventListener('touchend', e => {
+      const d = e.changedTouches[0].clientX - x0, k = vues.findIndex(v => v.classList.contains('on')) + (d < 0 ? 1 : -1);
+      if (Math.abs(d) > 45 && vues[k]) montrerSemaine(k);
+    }, { passive: true });
+  }
+
   /* ---------- Barre d'appel mobile ----------
      Accueil : cachée tant que la demande de devis est visible.
      Autres pages : apparaît après 400 px de défilement. */
@@ -57,10 +88,8 @@
     const montrer = v => barre.classList.toggle('visible', v);
     const demande = $('.rapide');
     if (demande && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => {
-        // visible seulement si les boutons sont sortis par le haut de l'écran
-        montrer(!e.isIntersecting && e.boundingClientRect.top < 0);
-      }).observe(demande);
+// zone étendue vers le bas : hors de la zone = le formulaire est passé au-dessus de l'écran
+      new IntersectionObserver(([e]) => montrer(!e.isIntersecting), { rootMargin: '0px 0px 100000px 0px' }).observe(demande);
     } else {
       const maj = () => montrer(scrollY > 400);
       maj(); addEventListener('scroll', maj, { passive: true });
