@@ -1,7 +1,7 @@
 /* ==========================================================================
    Entreprise Gatti : script unique (JavaScript vanilla, sans dépendance)
    Menu mobile, scroll doux, barre d'appel, animations « réalistes »
-   (strates, niveau), filtres, formulaire, horaires, année. Mur et avant/après : js/mur.js.
+   (strates, niveau), filtres, formulaire, horaires, année. Avant/après : deux images.
    ========================================================================== */
 (() => {
   'use strict';
@@ -78,7 +78,35 @@
     }
   }
 
-  /* Le mur du hero et l'avant/après sont rendus par js/mur.js (accueil et Chantiers seulement). */
+  /* ---------- Avant / après (page Chantiers) : deux images superposées, une séparation à glisser ---------- */
+  document.querySelectorAll('[data-avap]').forEach(fig => {
+    const cadre = fig.querySelector('.avap__cadre'), range = fig.querySelector('.avap__range');
+    const poser = v => {
+      cadre.style.setProperty('--p', v + '%');
+      range.value = Math.round(v);
+      range.setAttribute('aria-valuetext', Math.round(v) + ' % des joints refaits à la chaux');
+    };
+    let anim = 0, touche = false;
+    range.addEventListener('input', () => { touche = true; cancelAnimationFrame(anim); poser(+range.value); });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const FIN = 58, D = 1600;
+    poser(0);
+    /* Un seul balayage doux quand la figure est visible */
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      if (touche) return;
+      let t0 = 0;
+      const pas = now => {
+        if (!t0) t0 = now;
+        const k = Math.min(1, (now - t0) / D);
+        poser(FIN * (k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2));
+        if (k < 1) anim = requestAnimationFrame(pas);
+      };
+      anim = requestAnimationFrame(pas);
+    }, { threshold: .5 });
+    io.observe(cadre);
+  });
 
   /* ---------- Frise en strates (page entreprise) : la terre se tasse ---------- */
   const strates = $('.strates');
@@ -173,6 +201,15 @@
         return;
       }
       resume.hidden = true;
+      // Démonstration : rien n'est envoyé (retirer data-demo du formulaire et mettre l'identifiant Formspree)
+      if (form.hasAttribute('data-demo')) {
+        e.preventDefault();
+        const conf = $('#confirmation');
+        form.hidden = true; conf.hidden = false;
+        if (!reduce) conf.classList.add('anime');
+        conf.focus(); conf.scrollIntoView({ block: 'center' });
+        return;
+      }
       if (!window.fetch || !window.FormData) return;          // repli : envoi classique du formulaire
       e.preventDefault();
       erreurEnvoi.hidden = true;

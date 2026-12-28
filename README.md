@@ -1,7 +1,7 @@
 # Entreprise Gatti — site vitrine (démo V7 « Le cordeau »)
 
 Site de démonstration réalisé par **Vitrine & Co** : maçonnerie, terrassement et toiture à Verfeil (31).
-Coordonnées, équipe et avis fictifs ; photos de démonstration Unsplash.
+Coordonnées, équipe et avis fictifs ; photos de démonstration Unsplash, hébergées dans `img/` ; polices dans `fonts/`.
 
 Réalisé avec une équipe d'agents : rédaction, direction artistique (3 pistes), juridique, développement, SEO local, contrôle qualité et revue design (6,5 → 7,5 → 8/10).
 
@@ -10,11 +10,11 @@ Réalisé avec une équipe d'agents : rédaction, direction artistique (3 pistes
 `refonte/` : versions précédentes (V1 à V6) pour comparaison.
 
 ## Animations
-Une seule fois, coupées par `prefers-reduced-motion` : lumière rasante du soleil qui balaie un mur de brique foraine rendu en WebGL (accueil) ; avant/après rendu par le même moteur, joints ciment → joints à la chaux (chantiers) ; frise en strates qui se tassent.
+Coupées par `prefers-reduced-motion` : ouverture des photos (accueil) ; avant/après à glisser (chantiers), deux images rendues une fois pour toutes avec `js/mur.js`, qui n'est plus chargé ; frise en strates qui se tassent.
 
 ## Avant une mise en ligne réelle
-- Remplacer `YOUR_FORM_ID` dans `contact.html` par l'identifiant Formspree.
-- Compléter les `[À CONFIRMER]` (SIRET, forme juridique, assurance décennale, médiateur).
+- Formulaire en mode démonstration : retirer `data-demo` et remplacer `YOUR_FORM_ID` dans `contact.html` par l'identifiant Formspree.
+- Remplacer les mentions légales, prix, avis, téléphone (tranche réservée à la fiction) et e-mail d'exemple.
 - Remplacer les photos Unsplash par les vrais chantiers.
 - Si le site change d'adresse : mettre à jour `<base href>` dans `404.html`, les canonical et `sitemap.xml`.
 
