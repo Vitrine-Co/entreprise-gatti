@@ -52,6 +52,8 @@
      Autres pages : apparaît après 400 px de défilement. */
   const barre = $('.barre-appel');
   if (barre) {
+    const formu = $('#form-devis');
+    if (formu && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => barre.classList.toggle('cachee', e.isIntersecting)).observe(formu);   // ne gêne pas la saisie
     const montrer = v => barre.classList.toggle('visible', v);
     const demande = $('.rapide');
     if (demande && 'IntersectionObserver' in window) {
